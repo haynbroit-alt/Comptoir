@@ -1,0 +1,26 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  securite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Test de sécurité (réseau Solana simulé)
+        run: |
+          set -o pipefail
+          npm test | tee test.log
+          grep -q "BILAN: 27 réussis, 0 échoués" test.log
+          ! grep -q "^FAIL" test.log

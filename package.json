@@ -1,0 +1,8 @@
+{
+  "name": "comptoir",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Terminal de caisse Solana non-custodial pour boutiques (prototype).",
+  "scripts": { "test": "node tests/securite.cjs" },
+  "devDependencies": { "playwright": "^1.50.0" }
+}
