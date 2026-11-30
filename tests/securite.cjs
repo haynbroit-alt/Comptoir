@@ -2,7 +2,8 @@
 const {chromium}=require('playwright');
 const FILE='file://'+require('path').resolve(__dirname,'../index.html');
 const ADDR='EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',ADDR2='Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB';
-const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
+let pass=0,fail=0;
+const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(c)pass++;else{fail++;process.exitCode=1}};
 (async()=>{
   const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:400,height:860},colorScheme:'dark',locale:'fr-FR'});
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -76,6 +77,6 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
   await p.click('#wipe');await p.click('#wipe');await p.waitForTimeout(400);
   s=await store();ok(s.entries.length===0&&s.cfg.addr===''&&s.sec&&s.sec.hash,'effacement : données supprimées, PIN conservé');
   console.log('erreurs JS:',JSON.stringify(errs));ok(errs.length===0,'aucune erreur JS');
-  await p.screenshot({path:'sec_end.png'});
   await b.close();
+  console.log('BILAN: '+pass+' réussis, '+fail+' échoués');
 })();

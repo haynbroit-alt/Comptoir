@@ -41,7 +41,7 @@ npm install
 npm test
 ```
 
-`tests/securite.cjs` simule le réseau Solana et vérifie 27 points : blocage sans test d'adresse, PIN, verrouillage après 5 erreurs, détection de falsification des réglages et du journal, changement d'adresse confirmé et tracé, effacement protégé. Résultat attendu : `PASS=27`, `erreurs JS: []`.
+`tests/securite.cjs` simule le réseau Solana et vérifie 27 points : blocage sans test d'adresse, PIN, verrouillage après 5 erreurs, détection de falsification des réglages et du journal, changement d'adresse confirmé et tracé, effacement protégé. Résultat attendu : `BILAN: 27 réussis, 0 échoués`, `erreurs JS: []`. Un contrôle GitHub (`Tests`) relance ce test à chaque modification.
 
 ## Données et confidentialité
 
