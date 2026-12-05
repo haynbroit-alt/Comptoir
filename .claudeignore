@@ -1,0 +1,10 @@
+node_modules/
+package-lock.json
+*.log
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+test-live/
+sec_end.png
