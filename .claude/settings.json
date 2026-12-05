@@ -1,0 +1,21 @@
+{
+  "model": "sonnet",
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm install)",
+      "Bash(npx playwright install --with-deps chromium)"
+    ],
+    "deny": [
+      "Bash(npx wrangler deploy*)",
+      "Bash(wrangler deploy*)",
+      "Bash(npx wrangler pages deploy*)",
+      "Bash(wrangler pages deploy*)",
+      "Bash(vercel *)",
+      "Bash(npx vercel *)",
+      "Bash(netlify *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)"
+    ]
+  }
+}
